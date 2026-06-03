@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Emergency Birthday Meeting 🚨</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+-webkit-tap-highlight-color:transparent;
+}
+
+body{
+font-family:'Outfit',sans-serif;
+background:black;
+overflow-x:hidden;
+}
+
+/* START SCREEN */
+
+.start-screen{
+
+position:fixed;
+inset:0;
+
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+
+background:black;
+
+overflow:hidden;
+
+z-index:9999;
+
+padding:20px;
+
+text-align:center;
+
+}
+
+.glow{
+
+position:absolute;
+
+width:300px;
+height:300px;
+
+border-radius:50%;
+
+filter:blur(120px);
+
+opacity:0.25;
+
+animation:floatGlow 6s ease-in-out infinite;
+
+}
+
+.glow1{
+background:#ff2d55;
+top:-100px;
+left:-100px;
+}
+
+.glow2{
+background:#ff5ea8;
+bottom:-100px;
+right:-100px;
+animation-delay:2s;
+}
+
+@keyframes floatGlow{
+
+0%,100%{
+transform:translateY(0px);
+}
+
+50%{
+transform:translateY(20px);
+}
+
+}
+
+.start-title{
+
+font-size:
+clamp(2.5rem,8vw,5rem);
+
+color:white;
+
+margin-bottom:20px;
+
+z-index:2;
+
+}
+
+.start-text{
+
+color:white;
+
+opacity:0.85;
+
+font-size:1.05rem;
+
+max-width:600px;
+
+margin-bottom:35px;
+
+z-index:2;
+
+}
+
+.start-btn{
+
+padding:
+18px 34px;
+
+border:none;
+
+border-radius:100px;
+
+background:
+linear-gradient(
+135deg,
+#ff2d55,
+#ff5ea8
+);
+
+color:white;
+
+font-size:1rem;
+font-weight:800;
+
+cursor:pointer;
+
+z-index:2;
+
+box-shadow:
+0 0 35px rgba(255,0,85,0.45);
+
+}
+
+/* INTRO */
+
+.intro{
+
+position:fixed;
+inset:0;
+
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+
+background:black;
+
+opacity:0;
+
+visibility:hidden;
+
+transition:1s ease;
+
+z-index:999;
+
+}
+
+/* GIF */
+
+.meme{
+
+position:fixed;
+
+top:50%;
+left:50%;
+
+width:100vw;
+height:100vh;
+
+object-fit:contain;
+
+transform:translate(-50%,-50%);
+
+background:black;
+
+opacity:0;
+
+transition:1s ease;
+
+z-index:1000;
+
+pointer-events:none;
+
+}
+
+/* DIALOG */
+
+.dialog{
+
+width:min(90vw,390px);
+
+padding:32px;
+
+border-radius:30px;
+
+background:
+rgba(15,15,15,0.82);
+
+backdrop-filter:blur(20px);
+
+border:
+1px solid rgba(255,255,255,0.08);
+
+text-align:center;
+
+opacity:0;
+
+transform:
+translateY(30px);
+
+transition:1s ease;
+
+z-index:1002;
+
+color:white;
+
+}
+
+.dialog.show{
+opacity:1;
+transform:translateY(0px);
+}
+
+.tag{
+
+display:inline-block;
+
+padding:
+8px 18px;
+
+border-radius:100px;
+
+background:
+linear-gradient(
+135deg,
+#ff2d55,
+#ff5ea8
+);
+
+font-size:0.8rem;
+font-weight:700;
+
+margin-bottom:20px;
+
+}
+
+.question{
+font-size:1.05rem;
+line-height:1.9;
+}
+
+.buttons{
+display:flex;
+justify-content:center;
+gap:12px;
+flex-wrap:wrap;
+margin-top:28px;
+}
+
+button{
+
+border:none;
+
+padding:
+15px 26px;
+
+border-radius:100px;
+
+font-size:1rem;
+font-weight:700;
+
+font-family:'Outfit',sans-serif;
+
+cursor:pointer;
+
+}
+
+.primary{
+background:white;
+color:#2d1738;
+}
+
+.secondary{
+background:rgba(255,255,255,0.08);
+border:1px solid rgba(255,255,255,0.08);
+color:white;
+}
+
+/* MAIN */
+
+.main{
+
+display:none;
+
+min-height:100vh;
+
+background:
+linear-gradient(
+135deg,
+#f8eaff,
+#ffe6f3,
+#f4f2ff
+);
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+/* HERO */
+
+.hero{
+
+min-height:100vh;
+
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+
+padding:
+110px 24px 80px;
+
+text-align:center;
+
+position:relative;
+z-index:2;
+
+}
+
+.photo{
+
+width:min(78vw,270px);
+height:400px;
+
+object-fit:cover;
+
+border-radius:36px;
+
+margin-bottom:34px;
+
+border:
+3px solid rgba(255,255,255,0.5);
+
+box-shadow:
+0 0 60px rgba(255,182,193,0.45);
+
+animation:
+floatPhoto 4s ease-in-out infinite;
+
+}
+
+@keyframes floatPhoto{
+
+0%,100%{
+transform:translateY(0px);
+}
+
+50%{
+transform:translateY(-10px);
+}
+
+}
+
+.hero h1{
+
+font-size:
+clamp(3rem,10vw,6rem);
+
+line-height:1.1;
+
+margin-bottom:20px;
+
+color:#2f1f38;
+
+}
+
+.typing{
+
+font-size:1.08rem;
+
+line-height:1.9;
+
+max-width:700px;
+
+color:#4f3b5d;
+
+min-height:70px;
+
+}
+
+.section{
+padding:90px 8%;
+}
+
+.heading{
+
+font-size:2.3rem;
+
+text-align:center;
+
+margin-bottom:50px;
+
+color:#2f1f38;
+
+}
+
+.cards{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(220px,1fr));
+
+gap:24px;
+
+}
+
+.card{
+
+padding:34px;
+
+border-radius:30px;
+
+min-height:180px;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+text-align:center;
+
+font-size:1.08rem;
+font-weight:700;
+
+color:#4d355c;
+
+background:
+rgba(255,255,255,0.55);
+
+backdrop-filter:blur(18px);
+
+}
+
+.message{
+
+max-width:760px;
+
+margin:auto;
+
+padding:42px;
+
+border-radius:34px;
+
+font-size:1.18rem;
+
+line-height:2;
+
+text-align:center;
+
+color:#4d355c;
+
+background:
+rgba(255,255,255,0.55);
+
+backdrop-filter:blur(18px);
+
+}
+
+.secret{
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+
+.secret-text{
+
+margin-top:28px;
+
+font-size:1.1rem;
+
+opacity:0;
+
+transform:
+translateY(20px);
+
+transition:0.5s ease;
+
+text-align:center;
+
+max-width:700px;
+
+line-height:1.8;
+
+color:#4d355c;
+
+}
+
+.secret-text.show{
+opacity:1;
+transform:translateY(0);
+}
+
+.final{
+
+min-height:50vh;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+padding:40px;
+
+text-align:center;
+
+}
+
+.final h2{
+
+font-size:
+clamp(2rem,7vw,4rem);
+
+color:#2f1f38;
+
+}
+
+/* HEARTS */
+
+.heart{
+
+position:absolute;
+
+font-size:20px;
+
+opacity:0.7;
+
+pointer-events:none;
+
+animation:
+heartFloat linear infinite;
+
+}
+
+@keyframes heartFloat{
+
+from{
+transform:
+translateY(100px)
+rotate(0deg);
+
+opacity:0;
+}
+
+30%{
+opacity:0.8;
+}
+
+to{
+transform:
+translateY(-100vh)
+rotate(360deg);
+
+opacity:0;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- START -->
+
+<div class="start-screen" id="startScreen">
+
+<div class="glow glow1"></div>
+<div class="glow glow2"></div>
+
+<h1 class="start-title">
+🚨 EMERGENCY ALERT 🚨
+</h1>
+
+<p class="start-text">
+Suspicious birthday activity detected.
+</p>
+
+<button class="start-btn" onclick="startEmergency()">
+CALL EMERGENCY MEETING
+</button>
+
+</div>
+
+<!-- INTRO -->
+
+<div class="intro" id="intro">
+
+<img
+class="meme"
+id="meme"
+src="https://files.catbox.moe/h042o7.gif"
+/>
+
+<!-- AUDIO -->
+
+<audio id="alarm">
+<source
+src="https://files.catbox.moe/ghrdmb.mp3"
+type="audio/mpeg">
+</audio>
+
+<audio id="song">
+<source
+src="https://files.catbox.moe/swp5af.mp3"
+type="audio/mpeg">
+</audio>
+
+<audio id="narrator">
+<source
+src="https://files.catbox.moe/lee649.mp3"
+type="audio/mpeg">
+</audio>
+
+<audio id="domain">
+<source
+src="https://files.catbox.moe/9tgh6k.mp3"
+type="audio/mpeg">
+</audio>
+
+<!-- BACKGROUND MUSIC -->
+
+<audio id="bgmusic">
+<source
+src="https://files.catbox.moe/ktt8kl.mp3"
+type="audio/mpeg">
+</audio>
+
+<div class="dialog" id="dialog">
+
+<div class="tag">
+🚨 EMERGENCY
+</div>
+
+<div class="question" id="question">
+
+🚨 SONALIKA HAS CALLED AN EMERGENCY BIRTHDAY MEETING 🚨
+
+<br><br>
+
+Crewmates are required
+to answer the following
+questions truthfully 😭
+
+</div>
+
+<div class="buttons" id="buttons">
+
+<button class="primary" onclick="nextStep()">
+Continue 👀
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main" id="main">
+
+<section class="hero">
+
+<img
+class="photo"
+src="https://files.catbox.moe/ybqvso.jpeg"
+/>
+
+<h1>
+Happy Birthday Sonalika ✨
+</h1>
+
+<p class="typing" id="typing"></p>
+
+</section>
+
+<section class="section">
+
+<h2 class="heading">
+Achievements Unlocked 🎀
+</h2>
+
+<div class="cards">
+
+<div class="card">
+Clinically online 🎀
+</div>
+
+<div class="card">
+Professional reel roaster 🎥
+</div>
+
+<div class="card">
+Special Grade Dermatologist 🌀
+</div>
+
+<div class="card">
+Certified anime lover✨
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<div class="message">
+
+Hope this year gives you less stress,
+better memories,
+and unlimited reasons to laugh ✨
+
+</div>
+
+</section>
+
+<section class="section">
+
+<div class="secret">
+
+<h2 class="heading">
+Hidden Message 👀
+</h2>
+
+<button class="start-btn" id="secretBtn">
+Open Secret Message ✨
+</button>
+
+<div class="secret-text" id="secretText">
+
+Thanks for existing and making conversations less boring 😭
+
+</div>
+
+</div>
+
+</section>
+
+<section class="final">
+
+<h2>
+Enjoy your day celebrity ji ✨
+</h2>
+
+</section>
+
+</div>
+
+<script>
+
+/* START */
+
+function startEmergency(){
+
+const start =
+document.getElementById("startScreen");
+
+const intro =
+document.getElementById("intro");
+
+const meme =
+document.getElementById("meme");
+
+const alarm =
+document.getElementById("alarm");
+
+start.style.display = "none";
+
+intro.style.opacity = "1";
+
+intro.style.visibility = "visible";
+
+alarm.volume = 1;
+
+alarm.play();
+
+meme.style.opacity = "1";
+
+setTimeout(()=>{
+
+meme.style.opacity = "0";
+
+setTimeout(()=>{
+
+document
+.getElementById("dialog")
+.classList.add("show");
+
+},1000);
+
+},3500);
+
+}
+
+/* QUESTIONS */
+
+let step = 0;
+
+const question =
+document.getElementById("question");
+
+const buttons =
+document.getElementById("buttons");
+
+function nextStep(){
+
+step++;
+
+if(step === 1){
+
+question.innerHTML = `
+Are you emotionally prepared
+for birthday cringe levels? 😭
+`;
+
+buttons.innerHTML = `
+<button class="primary" onclick="nextStep()">
+Yes 😭
+</button>
+
+<button class="secondary" onclick="nope()">
+No
+</button>
+`;
+
+}
+
+else if(step === 2){
+
+question.innerHTML = `
+This website may contain:<br><br>
+
+• excessive birthday energy ✨<br>
+• illegal amounts of cringe 😭<br>
+
+`;
+
+buttons.innerHTML = `
+<button class="primary" onclick="nextStep()">
+Continue anyway
+</button>
+`;
+
+}
+
+else if(step === 3){
+
+const narrator =
+document.getElementById("narrator");
+
+const bgmusic =
+document.getElementById("bgmusic");
+
+bgmusic.volume = 0;
+
+bgmusic.play();
+
+narrator.volume = 1.0;
+
+question.innerHTML = `
+JJK Narrator is speaking...
+`;
+
+buttons.innerHTML = `
+<button class="primary" disabled>
+Listening...
+</button>
+`;
+
+narrator.play();
+
+narrator.onended = () => {
+
+bgmusic.pause();
+
+bgmusic.currentTime = 0;
+
+question.innerHTML = `
+Throughout heaven and earth...<br><br>
+
+she alone is the birthday one ✨
+`;
+
+buttons.innerHTML = `
+<button class="primary" onclick="nextStep()">
+One more warning ⚠
+</button>
+`;
+
+};
+
+}
+
+else if(step === 4){
+
+question.innerHTML = `
+Final Warning ⚠<br><br>
+
+This website may cause
+uncontrollable laughter 😭
+`;
+
+buttons.innerHTML = `
+<button class="primary" onclick="launchSite()">
+I accept the risk
+</button>
+`;
+
+}
+
+}
+
+/* NO */
+
+function nope(){
+
+question.innerHTML = `
+Too bad 😭
+`;
+
+setTimeout(()=>{
+nextStep();
+},1000);
+
+}
+
+/* DOMAIN */
+
+function launchSite(){
+
+const domain =
+document.getElementById("domain");
+
+domain.volume = 1;
+
+question.innerHTML = `
+
+<span style="font-size:2rem;font-weight:800;">
+DOMAIN EXPANSION ✨
+</span>
+
+<br><br>
+
+Initializing Birthday Universe...
+
+`;
+
+buttons.innerHTML = `
+<button class="primary" disabled>
+Domain Expanding...
+</button>
+`;
+
+domain.play();
+
+domain.onended = () => {
+
+question.innerHTML = `
+
+<span style="font-size:2rem;font-weight:800;">
+DOMAIN EXPANSION ✨
+</span>
+
+<br><br>
+
+Birthday Universe ✨
+
+`;
+
+buttons.style.display = "none";
+
+confetti({
+particleCount:260,
+spread:150,
+origin:{y:0.6}
+});
+
+/* PLAY SONG */
+
+const song =
+document.getElementById("song");
+
+song.volume = 1;
+
+song.play();
+
+/* SHOW SITE */
+
+setTimeout(()=>{
+
+document
+.getElementById("intro")
+.style.display = "none";
+
+document
+.getElementById("main")
+.style.display = "block";
+
+startTyping();
+
+createHearts();
+
+animateSite();
+
+},2000);
+
+};
+
+}
+
+/* TYPING */
+
+const text =
+"Officially survived exams and unlocked birthday mode 😭";
+
+let i = 0;
+
+function startTyping(){
+
+const typing =
+document.getElementById("typing");
+
+function type(){
+
+if(i < text.length){
+
+typing.innerHTML +=
+text.charAt(i);
+
+i++;
+
+setTimeout(type,45);
+
+}
+
+}
+
+type();
+
+}
+
+/* SECRET */
+
+document
+.getElementById("secretBtn")
+.addEventListener("click",()=>{
+
+document
+.getElementById("secretText")
+.classList.toggle("show");
+
+});
+
+/* HEARTS */
+
+function createHearts(){
+
+const symbols =
+["❤","✨","⭐","🎀"];
+
+setInterval(()=>{
+
+const heart =
+document.createElement("div");
+
+heart.classList.add("heart");
+
+heart.innerHTML =
+symbols[Math.floor(Math.random()*symbols.length)];
+
+heart.style.left =
+Math.random()*100 + "vw";
+
+heart.style.animationDuration =
+(Math.random()*5 + 5) + "s";
+
+heart.style.fontSize =
+(Math.random()*18 + 14) + "px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},10000);
+
+},500);
+
+}
+
+/* ANIMATION */
+
+function animateSite(){
+
+gsap.from(".photo",{
+y:60,
+opacity:0,
+duration:1.2
+});
+
+gsap.from(".hero h1",{
+y:60,
+opacity:0,
+duration:1.2,
+delay:0.2
+});
+
+gsap.from(".typing",{
+y:30,
+opacity:0,
+duration:1,
+delay:0.5
+});
+
+gsap.from(".card",{
+y:60,
+opacity:0,
+duration:1,
+stagger:0.15
+});
+
+}
+
+</script>
+
+</body>
+</html>
